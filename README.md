@@ -213,3 +213,8 @@ French asset release 20261127e, PWA cache v39. The shared Apps French engine use
 ### Context-sensitive French revision — 27 November 2026
 
 French asset release `20261127f`, PWA cache v40. The Unlocking French adaptive engine groups overlapping weak spots, filters incomplete automatic fragments, distinguishes likely keyboard slips from knowledge gaps without altering marks, requires meaningful sentence variation, focuses supported corrections on the missing language, and caps interruptions of new teaching. Older-chapter inserts are limited to one per session after eight core steps; all inserts are at least six steps apart and capped at three per session. Reusable grammatical frames and protected assessments are retained. Shared engine commit `40a516914058b79eba0b5f7f23e43b6723a59538`. See Apps French teaching README for the policy and regression contract.
+
+
+### Authenticated learning analytics — 28 November 2026
+
+French asset release `20261128a`, PWA cache v41. Learning dashboard → Session journey → Compare learning sessions. The separate shared learning analytics API compares cloud-recorded exercise repetitions, sentence variety, adaptive practice, independent translation and teaching progress by explicitly selected learner/course/time. It authenticates using the existing signed-in Firebase user session, not a new service-account credential. No raw answers are returned. Shared implementation: [Apps/learning-analytics/v1](https://github.com/nirav2000/Apps/tree/main/learning-analytics/v1). The report can be explicitly copied as aggregate JSON. Direct chat access requires an approved authenticated connector; deployment alone does not grant it.

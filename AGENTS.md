@@ -17,3 +17,7 @@ One coherent learning path. Target weak vocabulary and structures, vary sentence
 
 ## Reporting
 Report actual commit, test and live deployment results separately. Link directly to the relevant app or assessment. Maintain durable process/architecture decisions in Markdown; live tasks in issues. Keep summaries concise and actionable.
+
+
+## Learning analytics API (28 November 2026)
+The preferred routine analytics path is the separate, authenticated shared Learning Analytics API in Apps/learning-analytics/v1 (README and openapi.json). Its Next French client is on Learning dashboard → Session journey. The Worker uses the existing owner-signed Firebase user token for read-only, learner/course/time-scoped aggregate comparisons; it does not mint credentials, alter rules, log private records or access unrelated apps. Deploy via Apps/.github/workflows/deploy-learning-analytics.yml with synthetic tests and unauthenticated live checks. Preserve this authentication boundary; direct access from ChatGPT requires an approved user-authenticated connector. Do not place owner tokens or private reports in chat logs or GitHub. The older encrypted workflow diagnostic was a historical operation, not a routine integration.
