@@ -218,3 +218,8 @@ French asset release `20261127f`, PWA cache v40. The Unlocking French adaptive e
 ### Authenticated learning analytics — 28 November 2026
 
 French asset release `20261128a`, PWA cache v41. Learning dashboard → Session journey → Compare learning sessions. The separate shared learning analytics API compares cloud-recorded exercise repetitions, sentence variety, adaptive practice, independent translation and teaching progress by explicitly selected learner/course/time. It authenticates using the existing signed-in Firebase user session, not a new service-account credential. No raw answers are returned. Shared implementation: [Apps/learning-analytics/v1](https://github.com/nirav2000/Apps/tree/main/learning-analytics/v1). The report can be explicitly copied as aggregate JSON. Direct chat access requires an approved authenticated connector; deployment alone does not grant it.
+
+
+### Analytics authentication reliability — 28 November 2026
+
+French asset release `20261128b`, PWA cache v42. Analytics refreshes the existing owner Firebase session once when a cached token is rejected and distinguishes unavailable verification infrastructure from rejected sign-in. The dedicated API retries a rotated public signing key and tests public key readiness in production. Owner UID, existing sign-in, Firestore rules, private evidence and App Monitor are unchanged. See Apps/learning-analytics/v1/README.md. Real owner-session acceptance remains separate from synthetic CI.
