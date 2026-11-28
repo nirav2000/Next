@@ -24,3 +24,35 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/french-auth.test.mjs
+  live-pages:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify deployed public French release
+        run: |
+          set -eu
+          release=$(sed -n "s|.*french-teaching/v1/index.js?v=\([a-zA-Z0-9]*\)'.*|\1|p" french.html)
+          cache=$(sed -n "s|.*cacheName:'\([^']*\)'.*|\1|p" sw.js)
+          test -n "$release"
+          test -n "$cache"
+          root=https://nirav2000.github.io
+          for attempt in $(seq 1 18); do
+            if curl -fsS --max-time 8 "$root/Next/french.html?v=$release" -o /tmp/live-french.html \
+              && curl -fsS --max-time 8 "$root/Next/sw.js?v=$release" -o /tmp/live-french-sw.js \
+              && curl -fsS --max-time 8 "$root/Apps/french-teaching/v1/session-diagnostics.js?v=$release" -o /tmp/live-french-diagnostics.js \
+              && grep -Fq "index.js?v=$release" /tmp/live-french.html \
+              && grep -Fq "style.css?v=$release" /tmp/live-french.html \
+              && grep -Fq "$cache" /tmp/live-french-sw.js \
+              && grep -Fq "session-diagnostics.js" /tmp/live-french-sw.js \
+              && grep -Fq "Copy session JSON" /tmp/live-french-diagnostics.js; then
+              echo "PASS: public Next French release $release, cache $cache and diagnostic module are served."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Expected public French release was not served."
+          exit 1

@@ -223,3 +223,8 @@ French asset release `20261128a`, PWA cache v41. Learning dashboard → Session 
 ### Analytics authentication reliability — 28 November 2026
 
 French asset release `20261128b`, PWA cache v42. Analytics refreshes the existing owner Firebase session once when a cached token is rejected and distinguishes unavailable verification infrastructure from rejected sign-in. The dedicated API retries a rotated public signing key and tests public key readiness in production. Owner UID, existing sign-in, Firestore rules, private evidence and App Monitor are unchanged. See Apps/learning-analytics/v1/README.md. Real owner-session acceptance remains separate from synthetic CI.
+
+
+### Detailed Firebase diagnostics and quiet reminders — 28 November 2026
+
+French release `20261128c`, cache v43. Learning dashboard → Session journey → Session data for analysis → Load latest session JSON. The read-only export combines actual saved questions/answers, selection reasons, linked prior signals, journey and relevant progress from the selected learner/course using the signed-in browser's existing Firebase SDK. Select one or two consecutive sessions, preview, copy or download; incomplete independent-check corrections remain protected. Nothing is transferred to ChatGPT automatically. Device reminders are now off by default; Settings offers quiet daily reminders for delayed checks only (background, daytime, at most once per 24 hours within the same device storage). Today remains the authoritative next activity. No App Monitor, identity, evidence or Firestore rules changes. Shared implementation: Apps/french-teaching/v1/session-diagnostics.js and study-timing.js.
