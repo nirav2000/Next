@@ -56,8 +56,11 @@ jobs:
               && grep -Fq "export function responsivePlan" /tmp/live-french-responsive.js \
               && grep -Fq "policyVersion:4" /tmp/live-french-responsive.js \
               && grep -Fq "export function sentenceContext" /tmp/live-french-responsive.js \
-              && grep -Fq "French for ChatGPT" /tmp/live-french-chat.js; then
-              echo "PASS: public Next French release $release, cache $cache and responsive, diagnostic and chat French modules are served."
+              && grep -Fq "French for ChatGPT" /tmp/live-french-chat.js \
+              && curl -fsS --max-time 8 "$root/Apps/french-teaching/v1/lexicon.js?v=$release" -o /tmp/live-french-lexicon.js \
+              && grep -Fq "LEXICON_VERSION='1.1.0'" /tmp/live-french-lexicon.js \
+              && grep -Fq "lexicon.js" /tmp/live-french-sw.js; then
+              echo "PASS: public Next French release $release, cache $cache and responsive, diagnostic, chat and lexicon French modules are served."
               exit 0
             fi
             sleep 5
